@@ -1,0 +1,9 @@
+@layer utilities {
+  .text-shadow-red {
+    text-shadow: 0 2px 10px rgba(185, 28, 28, 0.2);
+  }
+}
+
+.header-logo {
+  object-fit: contain;
+}
