@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import blogsData from '@/app/data/blog.json';
+import blogsData from '@/src/app/data/blog.json';
 
 export async function GET() {
   try {
