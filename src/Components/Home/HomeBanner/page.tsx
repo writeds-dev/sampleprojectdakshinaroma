@@ -1,146 +1,134 @@
 "use client";
-import  { useState, useEffect } from 'react';
-import { ArrowRight, ArrowLeft, ArrowDown, MoveUpRight, PlayCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ArrowRight, ArrowLeft, Utensils, MoveUpRight, Clock, MapPin, Instagram } from 'lucide-react';
+
 const sliderImages = [
-  "/Home/1.webp",
-  "/Home/2.webp"
+  "https://images.pexels.com/photos/17308207/pexels-photo-17308207.png",
+  "https://images.pexels.com/photos/33430559/pexels-photo-33430559.jpeg",
+  "https://images.pexels.com/photos/35267270/pexels-photo-35267270.jpeg"
 ];
 
-export default function HeroSection() {
+export default function PremiumSouthIndianHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    const interval = setInterval(() => nextSlide(), 6000);
     return () => clearInterval(interval);
   }, [currentSlide]);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === sliderImages.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? sliderImages.length - 1 : prev - 1));
-  };
+  const nextSlide = () => setCurrentSlide((prev) => (prev === sliderImages.length - 1 ? 0 : prev + 1));
+  const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? sliderImages.length - 1 : prev - 1));
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col lg:flex-row font-sans selection:bg-[#B6F045] selection:text-black">
+    <div className="relative min-h-screen w-full bg-[#0F0F0F] overflow-hidden font-sans">
       
-      {/* --- LEFT COLUMN: SLIDER --- */}
-      <div className="relative w-full lg:w-1/2 bg-gray-900 min-h-[50vh] lg:min-h-screen overflow-hidden group">
+      {/* --- BACKGROUND IMAGE LAYER --- */}
+      <div className="absolute inset-0 z-0">
         {sliderImages.map((img, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-              index === currentSlide ? "opacity-100 scale-100 z-10" : "opacity-0 scale-110 z-0"
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              index === currentSlide ? "opacity-60 scale-100" : "opacity-0 scale-105"
             }`}
           >
-            <div className="absolute inset-0 bg-black/20 mix-blend-multiply"></div>
-            
-            <img 
-              src={img} 
-              alt={`Slide ${index + 1}`} 
-              className="w-full h-full object-cover"
-            />
+            <img src={img} alt="Hero" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/90"></div>
           </div>
         ))}
-
-        {/* Slide Indicators */}
-        <div className="absolute bottom-8 right-8 z-20 flex gap-2">
-          {sliderImages.map((_, idx) => (
-            <div 
-              key={idx}
-              className={`h-1 rounded-full transition-all duration-300 shadow-sm ${
-                idx === currentSlide ? "w-8 bg-[#B6F045]" : "w-4 bg-white/50"
-              }`}
-            />
-          ))}
-        </div>
-        
-        {/* Navigation Buttons */}
-        <div className="absolute bottom-0 left-0 flex z-30">
-          <button 
-            onClick={prevSlide}
-            className="w-20 h-20 flex items-center justify-center bg-[#B6F045] hover:bg-[#a3d93d] transition-colors border-t border-r border-black/10 cursor-pointer active:scale-95 duration-200"
-          >
-            <ArrowLeft className="w-6 h-6 text-black" />
-          </button>
-          <button 
-            onClick={nextSlide}
-            className="w-20 h-20 flex items-center justify-center bg-white hover:bg-gray-50 transition-colors border-t border-r border-black/10 cursor-pointer active:scale-95 duration-200"
-          >
-            <ArrowRight className="w-6 h-6 text-black" />
-          </button>
-        </div>
       </div>
 
-      {/* --- RIGHT COLUMN: CONTENT --- */}
-      <div className="w-full lg:w-1/2 bg-[#F7F7F7] flex flex-col justify-center px-8 sm:px-12 lg:px-24 py-16 lg:py-0 relative">
+      {/* --- MAIN CONTENT OVERLAY --- */}
+      <div className="relative z-10 flex flex-col min-h-screen">
         
-        {/* Tagline */}
-        <span className="text-gray-500 text-xs font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-           <span className="w-2 h-2 rounded-full bg-[#B6F045]"></span>
-           Spread the Word
-        </span>
+        {/* Top Navigation / Branding placeholder */}
+        <nav className="flex justify-between items-center px-8 lg:px-16 py-8">
+            <div className="text-white font-black text-2xl tracking-tighter">
+                DAKSHIN<span className="text-[#FFC107]">.</span>
+            </div>
+            <div className="hidden md:flex gap-8 text-white/70 text-xs font-bold uppercase tracking-widest">
+                <a href="#" className="hover:text-[#FFC107] transition-colors">Menu</a>
+                <a href="#" className="hover:text-[#FFC107] transition-colors">Our Story</a>
+                <a href="#" className="hover:text-[#FFC107] transition-colors">Locations</a>
+            </div>
+        </nav>
 
-        {/* Headline */}
-        <h1 className="text-2xl lg:text-5xl font-black text-black leading-[1.05] mb-8 tracking-tight">
-          Welcome To 
-          Cooking For Cause
-        </h1>
+        <div className="flex-1 flex flex-col justify-center px-8 lg:px-16 pb-20">
+          <div className="max-w-4xl">
+            {/* Animated Tagline */}
+            <div className="overflow-hidden mb-4">
+                <span className="inline-block text-[#FFC107] text-sm font-bold uppercase tracking-[0.4em] animate-reveal">
+                  Est. 1974 • Bengaluru
+                </span>
+            </div>
 
-        {/* Sub-headline */}
-        <p className="text-gray-600 text-lg max-w-md mb-10 leading-relaxed font-medium">
-          Cooking For Cause is a heartfelt initiative dedicated to turning compassion into action. We believe that no one should go hungry.
-        </p>
+            {/* Huge Cinematic Headline */}
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8">
+              CRAFTING <br />
+              <span className="text-transparent border-t border-b border-white/20 bg-clip-text bg-gradient-to-r from-white via-white/50 to-white/10">
+                TRADITION
+              </span>
+            </h1>
 
-        {/* Buttons Container */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          
-          {/* Get Started Button */}
-          <button className="bg-[#B6F045] text-black border border-black px-8 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-y-0.5 active:shadow-none">
-            Get Started
-          </button>
+            <p className="text-gray-300 text-lg md:text-xl max-w-xl mb-12 leading-relaxed font-light">
+              We don't just serve food; we preserve a legacy. Experience the crunch of 
+              stone-ground batter and the aroma of fresh curry leaves.
+            </p>
 
-          {/* === HOW IT WORKS (Converted to Anchor Tag) === */}
-          <a 
-            href="/our-work" 
-            className="group flex items-center justify-between gap-4 bg-white border border-black pl-6 pr-1 py-1 rounded-full hover:shadow-lg transition-all cursor-pointer no-underline"
-          >
-            <span className="font-bold text-xs uppercase tracking-widest text-black group-hover:text-gray-600 transition-colors">
-              How it works
-            </span>
-            <span className="w-10 h-10 bg-black rounded-full flex items-center justify-center group-hover:bg-[#B6F045] transition-colors duration-300">
-              <MoveUpRight className="w-5 h-5 text-white group-hover:text-black transition-colors" />
-            </span>
-          </a>
+            {/* Modern CTA Group */}
+            <div className="flex flex-wrap gap-6">
+              <button className="group relative bg-[#FFC107] text-black px-12 py-5 rounded-sm font-black uppercase text-xs tracking-[0.2em] overflow-hidden transition-all hover:pr-16">
+                <span className="relative z-10">Reserve a Seat</span>
+                <ArrowRight className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all" />
+              </button>
 
+              <button className="flex items-center gap-4 text-white font-bold uppercase text-xs tracking-[0.2em] border-b-2 border-white/20 pb-1 hover:border-[#FFC107] transition-all">
+                Explore The Menu <MoveUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* FLOATING CIRCLE BADGE */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 lg:translate-y-[-20%] z-40 hidden md:block">
-        <div className="relative w-32 h-32 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black rounded-full shadow-2xl ring-4 ring-white"></div>
+        {/* --- BOTTOM BAR: CONTROLS & INFO --- */}
+        <div className="flex flex-col lg:flex-row items-end lg:items-center justify-between px-8 lg:px-16 py-10 border-t border-white/10 bg-black/40 backdrop-blur-md">
           
-          <div className="absolute inset-0 w-full h-full animate-[spin_10s_linear_infinite]">
-             <svg className="w-full h-full" viewBox="0 0 100 100">
-              <path
-                id="textPath"
-                d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                fill="none"
-              />
-              <text className="text-[11px] font-bold uppercase tracking-[0.15em]" fill="white">
-                <textPath xlinkHref="#textPath" startOffset="0%">
-                  Cooking For Cause • Serving Communities •
-                </textPath>
-              </text>
-            </svg>
+          {/* Socials / Location */}
+          <div className="flex gap-10 mb-8 lg:mb-0">
+             <div className="flex flex-col gap-1">
+                <span className="text-[10px] text-white/40 uppercase font-bold tracking-widest">Visit Us</span>
+                <span className="text-white text-sm font-medium">99 Spice Garden, Indiranagar</span>
+             </div>
+             <div className="flex flex-col gap-1">
+                <span className="text-[10px] text-white/40 uppercase font-bold tracking-widest">Hours</span>
+                <span className="text-white text-sm font-medium">07:00 — 23:00</span>
+             </div>
           </div>
 
-          <ArrowDown className="relative w-8 h-8 text-[#B6F045]" />
+          {/* Slider Controls */}
+          <div className="flex items-center gap-6">
+            <div className="flex gap-2">
+                {sliderImages.map((_, idx) => (
+                    <div key={idx} className={`h-[2px] transition-all duration-500 ${idx === currentSlide ? "w-12 bg-[#FFC107]" : "w-6 bg-white/20"}`} />
+                ))}
+            </div>
+            <div className="flex gap-[1px]">
+                <button onClick={prevSlide} className="p-4 bg-white/5 hover:bg-[#FFC107] hover:text-black text-white transition-all">
+                    <ArrowLeft className="w-5 h-5" />
+                </button>
+                <button onClick={nextSlide} className="p-4 bg-white/5 hover:bg-[#FFC107] hover:text-black text-white transition-all">
+                    <ArrowRight className="w-5 h-5" />
+                </button>
+            </div>
+          </div>
+
         </div>
+      </div>
+
+      {/* STYLIZED FLOATING BADGE (Fixed Corner) */}
+      <div className="fixed top-1/2 right-[-60px] -translate-y-1/2 rotate-90 z-50 hidden lg:block">
+         <div className="flex items-center gap-4 bg-white px-6 py-3">
+            <Instagram className="w-4 h-4 text-black -rotate-90" />
+            <span className="text-black text-[10px] font-black uppercase tracking-[0.3em]">Follow the journey</span>
+         </div>
       </div>
 
     </div>

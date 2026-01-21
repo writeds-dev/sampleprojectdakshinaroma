@@ -4,6 +4,9 @@ import Works from '@/src/Components/Home/Works/page'
 import CollaborationBanner from '@/src/Components/Home/banner/page'
 import FooterContact from '@/src/Components/Home/banner/FooterContact/page'
 import TestimonialSection from '@/src/Components/Home/testimonial/page'
+import DakshinMenu from '@/src/Components/Home/Menu/page'
+import DakshinDestinations from '@/src/Components/Home/List/page'
+import DakshinBlogSection from '@/src/Components/Home/Blogs/page'
 import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Cooking For Cause - Turning Compassion into Action | Central Florida',
@@ -51,11 +54,14 @@ const page = () => {
   return (
     <div>
       <HomeBanner />
+      <DakshinDestinations />
+      <DakshinMenu />
       <AboutSection />
-      <CollaborationBanner />
-      <Works />
       <FooterContact />
+       <CollaborationBanner />
+      <Works />
       <TestimonialSection />
+      <DakshinBlogSection />
     </div>
   )
 }

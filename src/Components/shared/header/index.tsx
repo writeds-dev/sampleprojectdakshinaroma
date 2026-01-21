@@ -1,168 +1,152 @@
 "use client";
-import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ShoppingBag, Search, Menu, X, Instagram, Facebook } from "lucide-react";
 
-export default function Header() {
+export default function ModernPremiumHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-  }, [menuOpen]);
-
   const navLinks = [
-    { name: "About", href: "/about" },
-    { name: "Our Work", href: "/our-work" },
-    { name: "Blogs", href: "/blogs" },
-    { name: "Veterans", href: "/veterans" },
-    { name: "Latest Update", href: "/latest-updates" },
+    { name: "The Menu", href: "/menu" },
+    { name: "Our Story", href: "/about" },
+    { name: "Experience", href: "/experience" },
+    { name: "Gallery", href: "/gallery" },
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-lg shadow-sm py-2 border-b border-gray-100"
-          : "bg-white py-4"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex-shrink-0 z-50">
-            <Link href="/" className="block relative group">
-              <div className="transform transition-transform duration-300 group-hover:scale-105">
+    <>
+      <header 
+        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${
+          scrolled 
+            ? "bg-white/80 backdrop-blur-md py-3 border-b border-gray-100 shadow-sm" 
+            : "bg-transparent py-6"
+        }`}
+      >
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex justify-between items-center">
+          
+          {/* --- LEFT: MAIN NAV --- */}
+          <nav className="hidden lg:flex items-center gap-8 flex-1">
+            {navLinks.slice(0, 2).map((link) => (
+              <Link 
+                key={link.name} 
+                href={link.href}
+                className="relative text-[11px] font-bold uppercase tracking-widest text-black group"
+              >
+                {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-black transition-all duration-300 group-hover:w-full"></span>
+              </Link>
+            ))}
+          </nav>
+
+          {/* --- CENTER: LOGO --- */}
+          <div className="flex-shrink-0">
+            <Link href="/" className="block">
+              <div className={`relative transition-all duration-500 ${scrolled ? 'w-20 h-10' : 'w-24 h-12'}`}>
                 <Image
-                  src="/shared/logo-2.webp"
-                  alt="Cooking for US Logo"
-                  width={140}
-                  height={58}
-                  className="object-contain w-auto h-auto"
+                  src="/shared/100.png"
+                  alt="Dakshin Aroma"
+                  fill
+                  className="object-contain"
                   priority
                 />
               </div>
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            <nav className="flex items-center gap-8">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={`text-sm font-medium tracking-wide transition-all duration-200 relative group py-1 ${
-                      isActive ? "text-red-700" : "text-gray-600 hover:text-red-700"
-                    }`}
-                  >
-                    {link.name}
-                    <span 
-                      className={`absolute bottom-0 left-0 h-0.5 bg-red-700 transition-all duration-300 ease-out ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    ></span>
-                  </Link>
-                );
-              })}
-            </nav>
+          {/* --- RIGHT: ACTIONS --- */}
+          <div className="flex items-center justify-end gap-5 lg:gap-8 flex-1">
+            <div className="hidden md:flex items-center gap-5">
+              <button className="hover:opacity-60 transition-opacity">
+                <Search className="w-4 h-4" />
+              </button>
+              <Link href="/cart" className="relative hover:opacity-60 transition-opacity">
+                <ShoppingBag className="w-4 h-4" />
+                <span className="absolute -top-2 -right-2 text-[8px] bg-black text-white w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                  0
+                </span>
+              </Link>
+            </div>
+
             <Link
-              href="/donate"
-              className="bg-red-700 text-white px-7 py-2.5 rounded-full font-semibold text-sm shadow-md hover:bg-red-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group"
+              href="/book"
+              className="px-6 py-2.5 bg-black text-white rounded-full transition-all hover:bg-neutral-800 hover:shadow-lg active:scale-95"
             >
-              <span>Donate</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 transition-transform group-hover:scale-110"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
-              </svg>
+              <span className="text-[10px] font-bold uppercase tracking-widest">Reserve</span>
             </Link>
-          </div>
-          <div className="lg:hidden flex items-center z-50">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="text-gray-700 hover:text-red-700 transition-colors p-2 focus:outline-none"
-              aria-label="Toggle menu"
+
+            <button 
+              onClick={() => setMenuOpen(true)}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors lg:ml-2"
             >
-              <div className="w-6 h-5 flex flex-col justify-between relative">
-                <span
-                  className={`block w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
-                    menuOpen ? "rotate-45 translate-y-2.5" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`block w-full h-0.5 bg-current rounded-full transition-opacity duration-300 ${
-                    menuOpen ? "opacity-0" : "opacity-100"
-                  }`}
-                ></span>
-                <span
-                  className={`block w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
-                    menuOpen ? "-rotate-45 -translate-y-2" : ""
-                  }`}
-                ></span>
-              </div>
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>
-      </div>
-      <div
-        className={`fixed inset-0 bg-white/98 backdrop-blur-xl z-40 transition-all duration-300 ease-in-out lg:hidden flex flex-col justify-center items-center ${
-          menuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+      </header>
+
+      {/* --- MODERN FULL-SCREEN OVERLAY --- */}
+      <div 
+        className={`fixed inset-0 z-[120] transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav className="flex flex-col items-center space-y-8 p-6 w-full max-w-sm text-center">
-          {navLinks.map((link, idx) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`text-2xl font-bold transition-all duration-300 transform ${
-                menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-              } ${pathname === link.href ? "text-red-700" : "text-gray-800 hover:text-red-600"}`}
-              style={{ transitionDelay: `${idx * 100}ms` }}
-            >
-              {link.name}
-            </Link>
-          ))}
-          
-          <div 
-            className={`pt-6 w-full transition-all duration-500 delay-500 ${
-               menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-            }`}
-          >
-            <Link
-              href="/donate"
-              onClick={() => setMenuOpen(false)}
-              className="block w-full bg-red-700 text-white py-4 rounded-full font-bold text-lg shadow-xl active:scale-95 transition-transform hover:bg-red-800"
-            >
-              Donate Now
-            </Link>
+        {/* Backdrop blur layer */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMenuOpen(false)} />
+        
+        {/* Menu Content Panel */}
+        <div className={`absolute top-0 right-0 h-full w-full md:w-[450px] bg-white shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] ${
+          menuOpen ? "translate-x-0" : "translate-x-full"
+        }`}>
+          <div className="p-8 h-full flex flex-col">
+            <div className="flex justify-between items-center mb-16">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400">Navigation</span>
+              <button 
+                onClick={() => setMenuOpen(false)}
+                className="p-2 border border-gray-100 rounded-full hover:bg-black hover:text-white transition-all"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-6">
+              {navLinks.concat([{name: "Contact", href: "/contact"}]).map((link, idx) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="group flex items-baseline gap-4"
+                >
+                  <span className="text-gray-300 text-sm font-mono">0{idx + 1}</span>
+                  <span className="text-4xl font-bold tracking-tight group-hover:translate-x-3 transition-transform duration-300">
+                    {link.name}
+                  </span>
+                </Link>
+              ))}
+            </nav>
+
+            <div className="mt-auto pt-10 border-t border-gray-100">
+              <div className="flex gap-4 mb-6">
+                <Instagram className="w-5 h-5 cursor-pointer hover:text-orange-600 transition-colors" />
+                <Facebook className="w-5 h-5 cursor-pointer hover:text-blue-600 transition-colors" />
+              </div>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400">
+                123 Culinary Road, Food District <br />
+                reservations@dakshinaroma.com
+              </p>
+            </div>
           </div>
-        </nav>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
